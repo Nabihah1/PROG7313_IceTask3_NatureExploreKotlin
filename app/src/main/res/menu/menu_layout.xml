@@ -7,6 +7,9 @@
     <item android:title="Gallery"
         android:id="@+id/nav_gallery"/>
 
-    <item android:title="Favourites"
-        android:id="@+id/nav_favorites"/>
+    <item android:title="Websites"
+        android:id="@+id/nav_websites"/>
+
+    <item android:title="Email"
+        android:id="@+id/nav_email"/>
 </menu>

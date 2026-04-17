@@ -10,6 +10,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
+import android.content.Intent
+import android.net.Uri
 
 class MainActivity : AppCompatActivity() {
         private lateinit var drawerLayout: DrawerLayout
@@ -43,9 +45,33 @@ class MainActivity : AppCompatActivity() {
             // Handle menu item clicks
             navView.setNavigationItemSelectedListener { menuItem ->
                 when (menuItem.itemId) {
-                    R.id.nav_home -> showMessage("Home Page Toast")
-                    R.id.nav_gallery -> showMessage("Gallery Toast")
-                    R.id.nav_favorites -> showMessage("Favorites Toast")
+                     R.id.nav_home -> showMessage("Home Page Toast")
+
+                    //R.id.nav_home -> {
+                      //  supportActionBar?.title = "Home"
+                    //}
+
+                    //adding explicit intents for gallery (can switch between the screens)
+                    R.id.nav_gallery -> {
+                        supportActionBar?.title = "Gallery"
+                        val intent = Intent(this, GalleryActivity::class.java)
+                        startActivity(intent)
+                    }
+
+                    //adding implicit intents so a website opens when u click on 'favourites
+                    R.id.nav_websites -> {
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.data = Uri.parse("https://www.nationalgeographic.com")
+                        startActivity(intent)
+                    }
+
+                    //implicit intents - can send an email when opening settings
+                    R.id.nav_email -> {
+                        val intent = Intent(Intent.ACTION_SENDTO)
+                        intent.data = Uri.parse("mailto:example@gmail.com")
+                        intent.putExtra(Intent.EXTRA_SUBJECT, "Nature Explorer Inquiry")
+                        startActivity(intent)
+                    }
                 }
                 drawerLayout.closeDrawers()
                 true
